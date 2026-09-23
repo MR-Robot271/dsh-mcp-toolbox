@@ -19,7 +19,7 @@ dsh plugin --profile web add github:MR-Robot271/dsh-mcp-toolbox
 固定版本安装：
 
 ```bash
-dsh plugin --profile web add github:MR-Robot271/dsh-mcp-toolbox#1.0.0
+dsh plugin --profile web add github:MR-Robot271/dsh-mcp-toolbox#0.1.0
 ```
 
 本地开发：

@@ -1,5 +1,7 @@
 # dsh-mcp-toolbox
 
+[English](README.en.md) | 简体中文
+
 DSH 插件：把 [Google MCP Toolbox for Databases](https://github.com/googleapis/mcp-toolbox)（官方 npm 包 `@toolbox-sdk/server`）桥接为 DSH 原生 MCP 工具。安装后所有 `mcp__toolbox__*` 工具（数据库连接查询等）直接可用。
 
 ## 运行时

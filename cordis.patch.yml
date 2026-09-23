@@ -1,0 +1,28 @@
+# Bridge the Google MCP Toolbox for Databases runtime into DSH as native MCP
+# tools (mcp__toolbox__*): one cordis entry that spins up the official
+# @toolbox-sdk/server package with the stdio transport.
+#
+# Cross-platform resolution (same pattern as dsh-codebase-memory): Windows
+# cannot spawn "npx" directly without a shell, so invoke npm's npx-cli.js
+# with the Node executable itself; on other platforms resolve npx from PATH.
+# npx -y fetches @toolbox-sdk/server (with its platform binary) on first use.
+- insert:
+    - id: mcp-toolbox
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: toolbox
+        transport: stdio
+        command: !!js >-
+          process.platform === "win32" ? process.execPath : "npx"
+        args: !!js >-
+          process.platform === "win32"
+            ? [process.execPath.replace(/\\node\.exe$/, "") + "\\node_modules\\npm\\bin\\npx-cli.js", "-y", "@toolbox-sdk/server@1.12.0", "--stdio"]
+            : ["-y", "@toolbox-sdk/server@1.12.0", "--stdio"]
+        # Keep the Host booting even when npx/npm is missing or the first
+        # binary download fails; the startup error is logged, not fatal.
+        failOnStartupError: false
+        reconnect:
+          enabled: true
+          initialDelayMs: 500
+          maxDelayMs: 30000
+          maxAttempts: 10

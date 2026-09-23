@@ -1,0 +1,27 @@
+{
+  "name": "dsh-mcp-toolbox",
+  "version": "1.0.0",
+  "description": "DSH 插件：将 Google MCP Toolbox for Databases（@toolbox-sdk/server）桥接为原生 MCP 工具（mcp__toolbox__*）。",
+  "license": "MIT",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "files": [
+    "cordis.patch.yml",
+    "README.md",
+    "package.json"
+  ],
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "mcp",
+    "toolbox",
+    "database",
+    "bundle-plugin"
+  ],
+  "engines": {
+    "node": ">=20"
+  }
+}

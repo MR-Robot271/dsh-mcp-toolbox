@@ -1,8 +1,13 @@
 {
   "name": "dsh-mcp-toolbox",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "DSH 插件：将 Google MCP Toolbox for Databases（@toolbox-sdk/server）桥接为原生 MCP 工具（mcp__toolbox__*）。",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MR-Robot271/dsh-mcp-toolbox.git"
+  },
+  "homepage": "https://github.com/MR-Robot271/dsh-mcp-toolbox#readme",
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"
@@ -10,6 +15,7 @@
   },
   "files": [
     "cordis.patch.yml",
+    "CHANGELOG.md",
     "README.md",
     "README.en.md",
     "package.json"

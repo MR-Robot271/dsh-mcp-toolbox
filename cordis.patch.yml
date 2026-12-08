@@ -16,8 +16,8 @@
           process.platform === "win32" ? process.execPath : "npx"
         args: !!js >-
           process.platform === "win32"
-            ? [process.execPath.replace(/\\node\.exe$/, "") + "\\node_modules\\npm\\bin\\npx-cli.js", "-y", "@toolbox-sdk/server@1.12.0", "--stdio"]
-            : ["-y", "@toolbox-sdk/server@1.12.0", "--stdio"]
+            ? [process.execPath.replace(/\\node\.exe$/, "") + "\\node_modules\\npm\\bin\\npx-cli.js", "-y", "@toolbox-sdk/server@1.19.0", "--stdio"]
+            : ["-y", "@toolbox-sdk/server@1.19.0", "--stdio"]
         # Keep the Host booting even when npx/npm is missing or the first
         # binary download fails; the startup error is logged, not fatal.
         failOnStartupError: false

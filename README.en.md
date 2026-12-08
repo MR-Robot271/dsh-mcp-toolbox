@@ -6,7 +6,7 @@ DSH bundle that bridges [Google MCP Toolbox for Databases](https://github.com/go
 
 ## Runtime
 
-- `@toolbox-sdk/server@1.12.0` (fetched on demand via `npx -y`, ships the platform binary)
+- `@toolbox-sdk/server@1.19.0` (fetched on demand via `npx -y`, ships the platform binary)
 - MCP namespace: `mcp__toolbox__*`
 - Transport: stdio (bridged by `@deepseek-ai/dsh-mcp-client`)
 
@@ -19,7 +19,7 @@ dsh plugin --profile web add github:MR-Robot271/dsh-mcp-toolbox
 Pin a release:
 
 ```bash
-dsh plugin --profile web add github:MR-Robot271/dsh-mcp-toolbox#0.1.0
+dsh plugin --profile web add github:MR-Robot271/dsh-mcp-toolbox#0.2.0
 ```
 
 Local development:
@@ -46,7 +46,7 @@ dsh plugin --profile web remove dsh-mcp-toolbox
 | serverName | `toolbox` |
 | transport | `stdio` |
 | command | `npx` (Windows: Node + npm's npx-cli.js) |
-| args | `["-y", "@toolbox-sdk/server@1.12.0", "--stdio"]` |
+| args | `["-y", "@toolbox-sdk/server@1.19.0", "--stdio"]` |
 | failOnStartupError | `false` (a missing npx/binary never blocks Host boot) |
 
 Database connection configuration (connection strings, auth) is managed by Toolbox's own config mechanism; DSH only provides the stdio bridge.

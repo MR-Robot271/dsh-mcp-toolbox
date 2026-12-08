@@ -6,7 +6,7 @@ DSH 插件：把 [Google MCP Toolbox for Databases](https://github.com/googleapi
 
 ## 运行时
 
-- `@toolbox-sdk/server@1.12.0`（通过 `npx -y` 按需拉取，含平台二进制）
+- `@toolbox-sdk/server@1.19.0`（通过 `npx -y` 按需拉取，含平台二进制）
 - MCP 命名空间：`mcp__toolbox__*`
 - 连接方式：stdio（由 `@deepseek-ai/dsh-mcp-client` 桥接）
 
@@ -19,7 +19,7 @@ dsh plugin --profile web add github:MR-Robot271/dsh-mcp-toolbox
 固定版本安装：
 
 ```bash
-dsh plugin --profile web add github:MR-Robot271/dsh-mcp-toolbox#0.1.0
+dsh plugin --profile web add github:MR-Robot271/dsh-mcp-toolbox#0.2.0
 ```
 
 本地开发：
@@ -48,7 +48,7 @@ npx 缓存中的运行时如需彻底清除：`npm cache clean --force`（或删
 | serverName | `toolbox` |
 | transport | `stdio` |
 | command | `npx`（Windows 用 Node + npm 的 npx-cli.js） |
-| args | `["-y", "@toolbox-sdk/server@1.12.0", "--stdio"]` |
+| args | `["-y", "@toolbox-sdk/server@1.19.0", "--stdio"]` |
 | failOnStartupError | `false`（npx/下载失败不阻断 Host 启动） |
 
 数据库连接配置（连接串、认证）由 Toolbox 自身的配置机制管理，DSH 侧只做 stdio 桥接。

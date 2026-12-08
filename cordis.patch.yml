@@ -2,10 +2,23 @@
 # tools (mcp__toolbox__*): one cordis entry that spins up the official
 # @toolbox-sdk/server package with the stdio transport.
 #
-# Cross-platform resolution (same pattern as dsh-codebase-memory): Windows
-# cannot spawn "npx" directly without a shell, so invoke npm's npx-cli.js
-# with the Node executable itself; on other platforms resolve npx from PATH.
-# npx -y fetches @toolbox-sdk/server (with its platform binary) on first use.
+# Windows: the Host is Electron, so process.execPath is the desktop app
+# executable, not node.exe — spawning it with npm's npx-cli.js argument never
+# starts npm. Use the command interpreter instead, which resolves npx from
+# PATH (npx is a .cmd shim that CreateProcess cannot start directly).
+#
+# Do not build a single "/c" argument containing spaces or quotes: cmd.exe
+# re-parses that line itself and does not understand Node's argument quoting,
+# so the child exits before the MCP handshake ("Connection closed"). Each
+# element is passed separately, and the config folder is referenced as "."
+# relative to cwd, which keeps every argument space-free. Other platforms
+# resolve npx from PATH and can take an absolute path.
+#
+# Tool configuration lives in <dsh home>/toolbox (cwd below): every
+# *.yaml / *.yml file there is merged by --config-folder, so one file per
+# database or toolset keeps them independent. Toolbox refuses to start when
+# the folder holds no YAML file, so an install needs at least one file
+# (README shows a starter). npx -y fetches the pinned runtime on first use.
 - insert:
     - id: mcp-toolbox
       name: '@deepseek-ai/dsh-mcp-client'
@@ -13,13 +26,16 @@
         serverName: toolbox
         transport: stdio
         command: !!js >-
-          process.platform === "win32" ? process.execPath : "npx"
+          process.platform === "win32" ? (process.env.ComSpec || "C:\\Windows\\System32\\cmd.exe") : "npx"
         args: !!js >-
           process.platform === "win32"
-            ? [process.execPath.replace(/\\node\.exe$/, "") + "\\node_modules\\npm\\bin\\npx-cli.js", "-y", "@toolbox-sdk/server@1.19.0", "--stdio"]
-            : ["-y", "@toolbox-sdk/server@1.19.0", "--stdio"]
-        # Keep the Host booting even when npx/npm is missing or the first
-        # binary download fails; the startup error is logged, not fatal.
+            ? ["/d", "/s", "/c", "npx", "-y", "@toolbox-sdk/server@1.19.0", "--stdio", "--config-folder", "."]
+            : ["-y", "@toolbox-sdk/server@1.19.0", "--stdio", "--config-folder", "."]
+        cwd: !!js >-
+          dshHomePath("toolbox")
+        # Keep the Host booting even when npx/npm is missing, the first binary
+        # download fails, or the config folder is still empty; the startup
+        # error is logged, not fatal.
         failOnStartupError: false
         reconnect:
           enabled: true

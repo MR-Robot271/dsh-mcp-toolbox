@@ -2,6 +2,13 @@
 
 插件版本（`package.json` 的 `version`）与本插件桥接的运行时版本（`@toolbox-sdk/server`）相互独立：前者随本仓库发布递增，后者在 `cordis.patch.yml` 中固定。
 
+## 0.2.1
+
+- 修复 Windows 上服务端无法启动：桌面端 Host 是 Electron，`process.execPath` 指向应用可执行文件而不是 `node.exe`，旧写法拼出的 `...\node_modules\npm\bin\npx-cli.js` 并不存在。Windows 改经 `cmd.exe /d /s /c` 启动，`npx` 由 PATH 解析。
+- 修复 `cmd.exe` 参数解析：`/c` 之后不能放在一整串含空格或引号的参数里——cmd 会自行重新解析该行，不理解 Node 的参数转义，子进程会立即退出并让客户端报 `SdkError: Connection closed`。现在按空格分隔逐项传参，同时把配置目录以 `.` 传入、由 `cwd` 指向该目录，保证所有参数都不含空格（用户目录带空格也不受影响）。
+- 新增工具配置目录：`cwd` + `--config-folder .` 固定到 `<dsh home>/toolbox`（默认 `~/.dsh/toolbox`）。此前不传配置，服务端会因找不到 `tools.yaml`（`unable to read config file`）立即退出；现在目录内所有 `*.yaml` / `*.yml` 会被合并，可以一个数据库一个文件。
+- README（简体中文 / English）补充配置目录、`${ENV_NAME}` 凭证替换与热加载说明。
+
 ## 0.2.0
 
 - 运行时升级：`@toolbox-sdk/server` 1.12.0 → **1.19.0**（覆盖上游 v1.13.0 – v1.19.0）
